@@ -15,6 +15,18 @@ A set contains a `template.toml` that declares the dashboard and 404 templates, 
 | `pipelines/` | A copy of `rubin-observatory/` for [pipelines.lsst.io](https://pipelines.lsst.io), whose editions are named by EUPS tags. The dashboard shows the latest release, weekly, and daily editions under Current and groups the rest into Releases, Weekly releases, Daily releases, and Drafts; `switcher.json.jinja` renders a switcher of the latest release, weekly, daily, every release, and the four newest weeklies. |
 | `demo/` | Deliberately distinct demo set for verifying the GitHub template sync path end-to-end. |
 
+## Changes and releases
+
+Changes reach `main` through a pull request, and both CI jobs must pass before it can be merged.
+
+A Docverse organization can track a tag instead of `main`, so that a template change reaches it only when its binding moves to a newer release.
+Release tags are semantic versions without a prefix, `X.Y.Z` (for example `1.0.0`), and cover the whole repository, not a single template set.
+To make a release, tag a commit on `main`, either by publishing a [GitHub release](https://github.com/lsst-sqre/docverse-templates/releases/new) that creates the tag or by pushing the tag.
+
+Release tags are permanent.
+A repository ruleset prevents any tag matching `[0-9]*.[0-9]*.[0-9]*` from being moved or deleted, and GitHub releases are immutable: the tag and assets of a published release are locked, although its title and notes can still be edited.
+A tag created in error cannot be removed or pushed again; release the next version.
+
 ## Previewing templates locally
 
 A small preview server renders every template set against mock project data with live reload.
